@@ -1,0 +1,21 @@
+*{
+    background-color: rgb(61, 60, 60);
+    color: rgb(108, 106, 105);
+}
+body{
+    /* font-size: 2rem; */
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.4rem;
+    width: 3vw;
+}
+h4{
+    border:2px dashed rgb(168, 160, 160);
+    /* font-size:x-large; */
+    width:fit-content;
+}
+p{
+  /* font-size: 1.5rem;   */
+  /* font-size: 2em; */
+  /* width: 40ch; */
+  width: 3ch;
+}

@@ -1,0 +1,37 @@
+*{
+    background-color: rgb(56, 56, 56);
+    color: rgb(170, 178, 184);
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    /* box-sizing: content-box; */
+}
+
+.heading{
+    border: 2px dashed rgb(81, 80, 80);
+    border-top-color:rgb(87, 166, 235);
+    width: 400px;
+    font-size: 1.5em;
+    padding:  1.5em 2em 2em 2em ;
+    margin: 1.5em 2em 2em 2em;
+    /* margin-top: 1.5em;
+    margin-right: 2em;
+    margin-bottom: 2em;
+    margin-left: 2em; */
+    /* outline: 5px solid rgb(192, 185, 192); */
+    outline-offset: -5px;
+}
+
+
+.circle{
+    margin: auto;
+    padding: auto;
+    background-color: rgb(147, 156, 156);
+    width: 100px;
+    height: 100px;
+    width: 100px;
+    border: 2px solid black;
+    border-radius: 7px;
+    outline: 2px solid red;
+    outline-offset: 0.35rem;
+}

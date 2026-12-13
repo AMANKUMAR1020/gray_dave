@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Sedan&display=swap');
+
+*{
+    background-color: rgb(56, 56, 56);
+    color: rgb(170, 178, 184);
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    padding: 10%;
+    font-size: 2rem;
+
+    font-family: "Sedan", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+input, button{
+    font: inherit;
+}
+p{
+    /* text-decoration:solid; */
+    /* text-transform:capitalize; */
+    /* text-align: center; */
+    /* text-indent: 5em; */
+    /* line-height: 1.2; */
+    /* letter-spacing: 0.1em; */
+    /* word-spacing: 0.25em; */
+
+    /* font-weight: 700; */
+    /* font-style: oblique; */
+}

@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Sedan&display=swap');
+
+*{
+    background-color: rgb(56, 56, 56);
+    color: rgb(170, 178, 184);
+    margin: 0px;
+    padding:0px;
+    box-sizing: border-box;
+}
+
+/* body{
+    font-size: 1.4rem;
+    font-family: 'Times New Roman', Times, serif;
+}
+p{
+    background-color: beige;
+}
+
+.opposite{
+    display: inline-block;
+    background-color: #333;
+    color: aliceblue;
+    margin-top: 100px;
+    height: 100px;
+    padding: 1.5rem;
+} */
+
+
+
+
+
+body{
+    font-size: 1.4rem;
+    font-family: 'Times New Roman', Times, serif;
+}
+ul{
+    list-style-type: none;
+    padding: 0.5rem;
+    text-align: right;
+    background-color: #000;
+    margin: 0;
+}
+
+li{
+    display: inline-block;
+    margin-inline: 0.5rem;
+}
+li a{
+    color: #fff;
+    text-decoration: none;
+}
+
+li a:hover, a:focus{
+    text-decoration: underline;
+}

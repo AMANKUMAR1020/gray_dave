@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Sedan&display=swap');
+
+* {
+    background-color: rgb(56, 56, 56);
+    color: rgb(170, 178, 184);
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+section {
+    background-color: rgb(98, 78, 118);
+    display: flow-root;
+}
+
+.block {
+    width: 20vw;
+    height: 20vw;
+    padding: 1rem;
+    background: #ca5050;
+}
+
+.left {
+    float: left;
+    margin-right: 1rem;
+}
+
+.right {
+    float: right;
+    margin-left: 1rem;
+}

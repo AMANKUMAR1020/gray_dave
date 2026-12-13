@@ -1,0 +1,19 @@
+{
+    "items":[
+        {
+            "id":1,
+            "checked":false,
+            "item":"Abc def ghi"
+        },
+        {
+            "id":2,
+            "checked":false,
+            "item":"jkl mno pqr"
+        },
+        {
+            "id":3,
+            "checked":false,
+            "item":"stu vwx yza"
+        }
+    ]
+}

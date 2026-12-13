@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Sedan&display=swap');
+
+*{
+    background-color: rgb(56, 56, 56);
+    color: rgb(170, 178, 184);
+    margin: 0px;
+    padding: 5% 10%;
+}
+
+ol{
+    /* list-style-type: circle; */
+    list-style-type: decimal-leading-zero;
+}
+ul{
+    /* list-style-type: square; */
+    text-align: center;
+    list-style-position:outside;
+    list-style-image: url("https://www.bing.com/images/search?view=detailV2&ccid=8WbIrvh6&id=3C7FB50BA1E29B4689AB13B117C3BE60B7EE2BDE&thid=OIP.8WbIrvh6UlckcGsf7-m2JQHaHa&mediaurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.f166c8aef87a525724706b1fefe9b625%3frik%3d3ivut2C%252bwxexEw%26riu%3dhttp%253a%252f%252fclipart-library.com%252fimages%252fkcKoj8dki.png%26ehk%3dlnTKSooIz9g8Z5M6hwCj4M%252b%252fgXZ%252fiwS4jV788I9ha%252f8%253d%26risl%3d%26pid%3dImgRaw%26r%3d0&exph=5695&expw=5695&q=tick+sign&simid=608021237860216408&FORM=IRPRST&ck=8A015E62FD3ED1C1659FDA7DFDB12146&selectedIndex=0&itb=1");
+    list-style: square url("https://www.bing.com/images/search?view=detailV2&ccid=8WbIrvh6&id=3C7FB50BA1E29B4689AB13B117C3BE60B7EE2BDE&thid=OIP.8WbIrvh6UlckcGsf7-m2JQHaHa&mediaurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.f166c8aef87a525724706b1fefe9b625%3frik%3d3ivut2C%252bwxexEw%26riu%3dhttp%253a%252f%252fclipart-library.com%252fimages%252fkcKoj8dki.png%26ehk%3dlnTKSooIz9g8Z5M6hwCj4M%252b%252fgXZ%252fiwS4jV788I9ha%252f8%253d%26risl%3d%26pid%3dImgRaw%26r%3d0&exph=5695&expw=5695&q=tick+sign&simid=608021237860216408&FORM=IRPRST&ck=8A015E62FD3ED1C1659FDA7DFDB12146&selectedIndex=0&itb=1") inside;
+}
+ul li:nth-child(even){
+    color: brown;
+}
+ul li::marker{
+    content: "only $5>>";
+}

@@ -1,0 +1,22 @@
+*{
+    background-color: rgb(56, 56, 56);
+    margin: 0px;
+    padding: 0px;
+}
+
+a{
+    text-decoration: none;
+    cursor: pointer;
+    color: blue;
+}
+
+a:visited{
+    color: rgb(47, 47, 47);
+}
+a:hover, a:focus{
+    /* color: rgb(100, 100, 242); */
+    opacity: 0.2;
+}
+a:active{
+    color: brown;
+}

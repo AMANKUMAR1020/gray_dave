@@ -1,0 +1,3 @@
+20230423	09:44:48	319889cb-0680-4d00-9942-c254fb1b8525	POST	undefined	/auth
+20230423	09:45:01	212a4d8d-b069-4c48-a16c-a2d382f70259	POST	undefined	/auth
+20230423	09:45:48	fe94a2ab-fbf8-4a0a-afb6-4acb10e91347	POST	undefined	/register

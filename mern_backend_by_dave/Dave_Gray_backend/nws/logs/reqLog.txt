@@ -1,0 +1,11 @@
+20230422	12:29:23	759bf056-b058-4c1a-a851-4c15bdf2d478	GET	undefined	/
+20230422	12:29:23	c941fc9f-53a2-4209-b5cf-7ac2e8186db9	GET	undefined	/css/style.css
+20230422	12:33:51	9ffad728-b4ba-42b5-af0c-5befa282eaae	GET	undefined	/
+20230422	12:33:51	0d5619b1-9ceb-4ba9-a1a6-43f35f4cae89	GET	undefined	/css/style.css
+20230422	22:28:14	b14df28f-4b36-49c8-a675-1f54c9f51578	GET	undefined	/
+20230422	22:28:14	84d04854-6402-428f-87e3-43cfdd964396	GET	undefined	/css/style.css
+20230422	22:28:14	20021050-cb73-40bf-b338-fd6fe774f6ce	GET	undefined	/favicon.ico
+20230422	22:36:10	2c9ec470-5bff-45d2-b952-00b8290c8ef0	GET	chrome-untrusted://new-tab-page	/
+20230422	23:16:37	c073a020-13fe-415e-8097-c6ae059faa86	GET	undefined	/css/style.css
+20230422	23:17:39	f0849d97-2a51-4b59-bcb4-2fa1e0cc041c	GET	undefined	/
+20230422	23:17:39	3583fbdd-70bb-4e6c-b953-419ae0854fe8	GET	undefined	/css/style.css
