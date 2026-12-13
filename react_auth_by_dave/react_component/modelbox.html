@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #box {
+        position: relative;
+        max-width: 20rem;
+        padding: 2rem;
+        border: 0;
+        border-radius: 0.5rem;
+        box-shadow: 0 0 0.5rem 0.25rem hsl(0 0% 0% / 10%);
+      }
+</style>
+<body>
+    <button id="open_box">
+        open
+    </button>
+
+    <dialog id="box">
+        <p>this is box</p>
+        <button id="close_box">close</button>
+    </dialog>
+
+    <script>
+        const openbox = document.getElementById('open_box');
+        const box = document.getElementById('box');
+        const closebox = document.getElementById('close_box');
+
+        openbox.addEventListener('click', () => {
+            box.showModal();
+        });
+
+        closebox.addEventListener('click', () => {
+            box.close();
+        });
+    </script>
+</body>
+</html>
