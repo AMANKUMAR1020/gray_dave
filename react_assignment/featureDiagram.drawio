@@ -1,0 +1,753 @@
+<mxfile version="14.6.13">
+  <diagram id="pmfms_arch" name="Feature Architecture">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="3200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ========================================================= -->
+        <!--              PMFMS FEATURE ARCHITECTURE                   -->
+        <!-- ========================================================= -->
+
+        <!-- ================= FEATURE ARCHITECTURE TITLE ================= -->
+
+        <mxCell id="feature_arch_title"
+                value="PMFMS — FEATURE / BUSINESS MODULE ARCHITECTURE"
+                style="text;html=1;fontSize=24;fontStyle=1;fontColor=#172B4D;align=center;verticalAlign=middle"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="420" y="1040" width="800" height="45" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                     AUTHENTICATION                        -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_auth"
+                value="AUTHENTICATION &amp; SECURITY"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="1110" width="350" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="auth_features"
+                value="LOGIN / SIGNUP&#xa;&#xa;• JWT Access Token&#xa;• Refresh Token&#xa;• Multi-device Sessions&#xa;• Token Rotation&#xa;• Logout / Logout All&#xa;• Forgot Password&#xa;• Reset Password&#xa;• BCrypt Password Hashing&#xa;• Role Based Access"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BB8FCE;fontSize=11;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="60" y="1155" width="310" height="145" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                       DASHBOARD                           -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_dashboard"
+                value="DASHBOARD"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBDEF0;strokeColor=#7D3C98;fontStyle=1;fontSize=15"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="430" y="1110" width="350" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dashboard_features"
+                value="ROLE-BASED VIEW&#xa;&#xa;• KPIs / Summary&#xa;• Property Overview&#xa;• Lease Status&#xa;• Invoice Status&#xa;• Maintenance Status&#xa;• Compliance Visibility&#xa;• Operational Snapshot"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A569BD;fontSize=11;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="450" y="1155" width="310" height="130" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                 PROPERTY MANAGEMENT                       -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_property"
+                value="PROPERTY MANAGEMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="820" y="1110" width="350" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="property_features"
+                value="PROPERTY LIFECYCLE&#xa;&#xa;• Create / Update / View&#xa;• Property Code&#xa;• Address + GPS Coordinates&#xa;• RESIDENTIAL / COMMERCIAL / MIXED_USE&#xa;• ACTIVE / INACTIVE / UNDER_MAINTENANCE / SOLD&#xa;• Owner Association&#xa;• Property Search / Pagination&#xa;&#xa;Feeds → Units / Assets / Work Orders / Compliance"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7FB3D5;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="840" y="1155" width="310" height="180" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                         UNIT                              -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_unit"
+                value="UNIT MANAGEMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#2471A3;fontStyle=1;fontSize=15"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1210" y="1110" width="350" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="unit_features"
+                value="UNIT OPERATIONS&#xa;&#xa;• Unit Number / Floor / Area&#xa;• Bedrooms / Bathrooms&#xa;• Rent / Security Deposit&#xa;• Amenities&#xa;• VACANT / OCCUPIED / RESERVED / MAINTENANCE&#xa;• Occupancy linked to Lease&#xa;• Property Association&#xa;&#xa;Feeds → Lease / Work Order"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5DADE2;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1230" y="1155" width="310" height="180" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                         LEASE                             -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_lease"
+                value="LEASE MANAGEMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="1400" width="350" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lease_features"
+                value="TENANCY LIFECYCLE&#xa;&#xa;• Create Lease&#xa;• Tenant + Unit Validation&#xa;• Lease Code Generation&#xa;• Start / End Dates&#xa;• Rent + Security Deposit&#xa;• Billing Cycle&#xa;• Approval Workflow&#xa;• Renewal / Notice / Termination&#xa;&#xa;7 STATES&#xa;DRAFT → PENDING_APPROVAL → ACTIVE → RENEWAL_DUE → NOTICE_SERVED → TERMINATED → CLOSED&#xa;&#xa;Daily renewal check → 90 days"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#52BE80;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="60" y="1445" width="310" height="215" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                   INVOICE & PAYMENT                       -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_billing"
+                value="INVOICE &amp; PAYMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="430" y="1400" width="350" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="billing_features"
+                value="BILLING OPERATIONS&#xa;&#xa;• RENT / CAM / UTILITY&#xa;• LATE_FEE / ONE_TIME&#xa;• Invoice Generation&#xa;• Partial Payments&#xa;• Payment History&#xa;• Payment Reference / Idempotency&#xa;• ONLINE_GATEWAY / BANK_TRANSFER&#xa;• AUTO_DEBIT / CASH / CHEQUE&#xa;&#xa;7 STATES&#xa;GENERATED → SENT → PARTIALLY_PAID → PAID → OVERDUE → ESCALATED → WRITTEN_OFF&#xa;&#xa;Daily overdue job"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F5B041;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="450" y="1445" width="310" height="215" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                     WORK ORDER                            -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_workorder"
+                value="WORK ORDER / MAINTENANCE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEAF0;strokeColor=#D6336C;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="820" y="1400" width="350" height="310" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="workorder_features"
+                value="MAINTENANCE TICKETING&#xa;&#xa;• Raise Work Order&#xa;• CORRECTIVE / PREVENTIVE&#xa;• Priority: CRITICAL / HIGH / MEDIUM / LOW&#xa;• SLA Deadline Calculation&#xa;• Vendor Assignment&#xa;• Property / Unit / Asset Link&#xa;• Filter by Status / Priority / Vendor&#xa;&#xa;STATE MACHINE&#xa;NEW → ASSIGNED → ACKNOWLEDGED → IN_PROGRESS → ON_HOLD ↔ IN_PROGRESS → RESOLVED → CLOSED&#xa;&#xa;SLA Breach Detection + Reopen"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E598B0;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="840" y="1445" width="310" height="245" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                         ASSET                             -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_asset"
+                value="ASSET MANAGEMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1210" y="1400" width="350" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="asset_features"
+                value="ASSET REGISTER&#xa;&#xa;• HVAC / Elevator / Generator&#xa;• Fire System / Plumbing&#xa;• Electrical Panel / Furniture&#xa;• QR / Barcode Tag&#xa;• Make / Model / Serial Number&#xa;• Installation Date&#xa;• Warranty Expiry&#xa;• Lifecycle Status&#xa;&#xa;ACTIVE / INACTIVE / UNDER_MAINTENANCE / DECOMMISSIONED&#xa;&#xa;Asset → Work Order"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BB8FCE;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1230" y="1445" width="310" height="195" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                         VENDOR                            -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_vendor"
+                value="VENDOR MANAGEMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="1740" width="350" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vendor_features"
+                value="CONTRACTOR MANAGEMENT&#xa;&#xa;• Vendor Profile&#xa;• Electrical / Plumbing / HVAC&#xa;• Elevator / Cleaning / Security&#xa;• Fire Safety / General&#xa;• Contract Start / End&#xa;• Performance Rating 0–5&#xa;• ACTIVE / INACTIVE / BLACKLISTED&#xa;• Optional Portal Login&#xa;&#xa;Only ACTIVE vendor → Work Order Assignment"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#76D7C4;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="60" y="1785" width="310" height="175" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                       COMPLIANCE                          -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_compliance"
+                value="COMPLIANCE RECORDS"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2E9;strokeColor=#D68910;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="430" y="1740" width="350" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="compliance_features"
+                value="STATUTORY CERTIFICATES&#xa;&#xa;• Fire Safety&#xa;• Lift License&#xa;• Environmental Clearance&#xa;• Occupancy Certificate&#xa;• Pollution Control&#xa;• Other&#xa;&#xa;VALID / EXPIRING_SOON / EXPIRED / PENDING_RENEWAL&#xa;&#xa;Certificate Number + Authority&#xa;Issue Date + Expiry Date&#xa;&#xa;Daily status update"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E5A54B;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="450" y="1785" width="310" height="175" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                         USER                              -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_users"
+                value="USER MANAGEMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBDEF0;strokeColor=#7D3C98;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="820" y="1740" width="350" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users_features"
+                value="USER ADMINISTRATION&#xa;&#xa;• User Search / Listing&#xa;• Staff Creation&#xa;• Role Assignment&#xa;• Activate / Deactivate&#xa;• ADMIN Management&#xa;• Property Manager&#xa;• Facility Manager&#xa;• Tenant&#xa;• Owner&#xa;• Vendor&#xa;&#xa;Public Signup → TENANT&#xa;Staff Creation → ADMIN only"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A569BD;fontSize=10;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="840" y="1785" width="310" height="175" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                         PROFILE                           -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_profile"
+                value="PROFILE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2471A3;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1210" y="1740" width="350" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="profile_features"
+                value="SELF-SERVICE PROFILE&#xa;&#xa;• View Profile&#xa;• Update Personal Information&#xa;• Password Management&#xa;• Current Role Visibility&#xa;• Account Information&#xa;&#xa;Security handled through&#xa;JWT + authenticated user context"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5DADE2;fontSize=11;align=left;spacingLeft=12;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1230" y="1785" width="310" height="150" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                FEATURE DEPENDENCY MAP                     -->
+        <!-- ========================================================= -->
+
+        <mxCell id="dependency_title"
+                value="FEATURE DEPENDENCY / BUSINESS RELATIONSHIPS"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F6F7;strokeColor=#566573;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="2040" width="1520" height="45" as="geometry"/>
+        </mxCell>
+
+
+        <!-- PROPERTY -->
+        <mxCell id="dep_property"
+                value="PROPERTY"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="70" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- UNIT -->
+        <mxCell id="dep_unit"
+                value="UNIT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="270" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- LEASE -->
+        <mxCell id="dep_lease"
+                value="LEASE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="470" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- INVOICE -->
+        <mxCell id="dep_invoice"
+                value="INVOICE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="670" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- PAYMENT -->
+        <mxCell id="dep_payment"
+                value="PAYMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="870" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- WORK ORDER -->
+        <mxCell id="dep_workorder"
+                value="WORK ORDER"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEAF0;strokeColor=#D6336C;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1070" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- VENDOR -->
+        <mxCell id="dep_vendor"
+                value="VENDOR"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1270" y="2120" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- ASSET -->
+        <mxCell id="dep_asset"
+                value="ASSET"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1070" y="2220" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- COMPLIANCE -->
+        <mxCell id="dep_compliance"
+                value="COMPLIANCE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2E9;strokeColor=#D68910;fontStyle=1;fontSize=13"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1270" y="2220" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                 DEPENDENCY CONNECTIONS                    -->
+        <!-- ========================================================= -->
+
+        <mxCell id="dep_1"
+                value="contains"
+                edge="1"
+                parent="1"
+                source="dep_property"
+                target="dep_unit"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2;fontStyle=1"/>
+
+        <mxCell id="dep_2"
+                value="leased through"
+                edge="1"
+                parent="1"
+                source="dep_unit"
+                target="dep_lease"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+        <mxCell id="dep_3"
+                value="generates"
+                edge="1"
+                parent="1"
+                source="dep_lease"
+                target="dep_invoice"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+        <mxCell id="dep_4"
+                value="paid by"
+                edge="1"
+                parent="1"
+                source="dep_invoice"
+                target="dep_payment"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+        <mxCell id="dep_5"
+                value="maintenance"
+                edge="1"
+                parent="1"
+                source="dep_unit"
+                target="dep_workorder"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C;fontStyle=1"/>
+
+        <mxCell id="dep_6"
+                value="assigned to"
+                edge="1"
+                parent="1"
+                source="dep_workorder"
+                target="dep_vendor"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#16A085;fontStyle=1"/>
+
+        <mxCell id="dep_7"
+                value="linked asset"
+                edge="1"
+                parent="1"
+                source="dep_workorder"
+                target="dep_asset"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD;fontStyle=1"/>
+
+        <mxCell id="dep_8"
+                value="property compliance"
+                edge="1"
+                parent="1"
+                source="dep_property"
+                target="dep_compliance"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D68910;fontStyle=1"/>
+
+
+        <!-- ========================================================= -->
+        <!--                     API MAP                               -->
+        <!-- ========================================================= -->
+
+        <mxCell id="api_map_title"
+                value="FEATURE → IMPORTANT REST APIs"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="2330" width="1520" height="45" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="api_auth"
+                value="AUTH&#xa;POST /auth/login&#xa;POST /auth/signup&#xa;POST /auth/refresh&#xa;POST /auth/logout&#xa;POST /auth/forgot-password&#xa;POST /auth/reset-password"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD;fontSize=10;align=left;spacingLeft=10;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="60" y="2390" width="240" height="125" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="api_property"
+                value="PROPERTY / UNIT&#xa;&#xa;POST /properties&#xa;GET /properties&#xa;PUT /properties/{id}&#xa;POST /units&#xa;GET /units&#xa;PUT /units/{id}"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontSize=10;align=left;spacingLeft=10;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="320" y="2390" width="240" height="125" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="api_lease"
+                value="LEASE&#xa;&#xa;POST /leases&#xa;GET /leases&#xa;GET /leases/{id}&#xa;PATCH /leases/{id}/approve&#xa;PATCH /leases/{id}/renew&#xa;PATCH /leases/{id}/notice"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32A852;fontSize=10;align=left;spacingLeft=10;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="580" y="2390" width="240" height="125" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="api_billing"
+                value="INVOICE / PAYMENT&#xa;&#xa;POST /invoices&#xa;GET /invoices&#xa;GET /invoices/{id}&#xa;POST /invoices/{id}/payments&#xa;GET /invoices/{id}/payments"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F39C12;fontSize=10;align=left;spacingLeft=10;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="840" y="2390" width="240" height="125" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="api_workorder"
+                value="WORK ORDER&#xa;&#xa;POST /work-orders&#xa;GET /work-orders&#xa;GET /work-orders/{id}&#xa;PATCH /work-orders/{id}/assign&#xa;PATCH /work-orders/{id}/transition"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C;fontSize=10;align=left;spacingLeft=10;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1100" y="2390" width="240" height="125" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="api_support"
+                value="ASSET / VENDOR / COMPLIANCE&#xa;&#xa;Assets → CRUD + status + QR tag lookup&#xa;Vendors → CRUD + rating + status&#xa;Compliance → CRUD + expiry tracking&#xa;&#xa;All list APIs support pagination / filtering"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A085;fontSize=10;align=left;spacingLeft=10;spacingTop=8"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1360" y="2390" width="200" height="125" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                 AUTOMATION FEATURES                       -->
+        <!-- ========================================================= -->
+
+        <mxCell id="automation_features_title"
+                value="AUTOMATED FEATURES"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="2570" width="1520" height="45" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="auto_lease"
+                value="LEASE AUTOMATION&#xa;&#xa;Daily 01:00&#xa;ACTIVE leases ending within 90 days&#xa;→ RENEWAL_DUE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32A852;fontSize=11;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="60" y="2630" width="330" height="100" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="auto_invoice"
+                value="INVOICE AUTOMATION&#xa;&#xa;Daily 00:30&#xa;Past-due unpaid invoices&#xa;→ OVERDUE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F39C12;fontSize=11;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="420" y="2630" width="330" height="100" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="auto_compliance"
+                value="COMPLIANCE AUTOMATION&#xa;&#xa;Daily 00:15&#xa;Expiry date evaluation&#xa;→ VALID / EXPIRING_SOON / EXPIRED / PENDING_RENEWAL"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D68910;fontSize=11;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="780" y="2630" width="370" height="100" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="auto_sla"
+                value="SLA AUTOMATION&#xa;&#xa;At Work Order creation&#xa;Priority → SLA deadline&#xa;CRITICAL 4h | HIGH 24h | MEDIUM 72h | LOW 168h&#xa;Breach flag calculated"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C;fontSize=11;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1180" y="2630" width="380" height="100" as="geometry"/>
+        </mxCell>
+
+
+        <!-- ========================================================= -->
+        <!--                     FEATURE FLOW                          -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_flow_title"
+                value="END-TO-END FEATURE FLOW"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF5E7;strokeColor=#D68910;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="2780" width="1520" height="45" as="geometry"/>
+        </mxCell>
+
+
+        <mxCell id="ff_property"
+                value="PROPERTY"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="60" y="2850" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_unit"
+                value="UNIT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="250" y="2850" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_lease"
+                value="LEASE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="440" y="2850" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_invoice"
+                value="INVOICE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="630" y="2850" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_payment"
+                value="PAYMENT"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="820" y="2850" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_workorder"
+                value="WORK ORDER"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEAF0;strokeColor=#D6336C;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1010" y="2850" width="160" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_vendor"
+                value="VENDOR"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1210" y="2850" width="150" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ff_close"
+                value="RESOLVED / CLOSED"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="1400" y="2850" width="160" height="55" as="geometry"/>
+        </mxCell>
+
+
+        <!-- END-TO-END CONNECTIONS -->
+
+        <mxCell id="ff1"
+                value="contains"
+                edge="1"
+                parent="1"
+                source="ff_property"
+                target="ff_unit"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2;fontStyle=1"/>
+
+        <mxCell id="ff2"
+                value="tenant lease"
+                edge="1"
+                parent="1"
+                source="ff_unit"
+                target="ff_lease"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+        <mxCell id="ff3"
+                value="billing"
+                edge="1"
+                parent="1"
+                source="ff_lease"
+                target="ff_invoice"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+        <mxCell id="ff4"
+                value="payment"
+                edge="1"
+                parent="1"
+                source="ff_invoice"
+                target="ff_payment"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+        <mxCell id="ff5"
+                value="maintenance request"
+                edge="1"
+                parent="1"
+                source="ff_unit"
+                target="ff_workorder"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C;fontStyle=1"/>
+
+        <mxCell id="ff6"
+                value="dispatch"
+                edge="1"
+                parent="1"
+                source="ff_workorder"
+                target="ff_vendor"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#16A085;fontStyle=1"/>
+
+        <mxCell id="ff7"
+                value="resolution"
+                edge="1"
+                parent="1"
+                source="ff_vendor"
+                target="ff_close"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+
+        <!-- ========================================================= -->
+        <!--                     FEATURE COUNTS                        -->
+        <!-- ========================================================= -->
+
+        <mxCell id="feature_stats_title"
+                value="IMPLEMENTED FEATURE LANDSCAPE"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2471A3;fontStyle=1;fontSize=16"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="40" y="2950" width="1520" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="feature_stats"
+                value="11 ANGULAR FEATURE MODULES&#xa;&#xa;AUTH • DASHBOARD • PROPERTIES • UNITS • LEASES • INVOICES • ASSETS • VENDORS • WORK ORDERS • COMPLIANCE • USERS • PROFILE&#xa;&#xa;10 REST CONTROLLERS • 10 SERVICE IMPLEMENTATIONS + PASSWORD RESET • 12 JPA REPOSITORIES • 12 ENTITIES • 13 DATABASE TABLES&#xa;&#xa;3 SCHEDULED JOBS • PAGINATION + FILTERING • SWAGGER / OPENAPI • CENTRALIZED LOGGING"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5DADE2;fontSize=12;fontStyle=1;align=center;verticalAlign=middle"
+                vertex="1"
+                parent="1">
+            <mxGeometry x="120" y="3010" width="1360" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
+
+
+
+
+<!--
+
+                         PMFMS FEATURES
+                              │
+       ┌──────────────────────┼──────────────────────┐
+       │                      │                      │
+   AUTH / RBAC            PROPERTY              DASHBOARD
+                              │
+                         ┌────┴────┐
+                         ▼         ▼
+                       UNIT      ASSET
+                         │         │
+                         ▼         │
+                       LEASE       │
+                         │         │
+                         ▼         │
+                     INVOICE       │
+                         │         │
+                         ▼         │
+                      PAYMENT      │
+                                   │
+                         ┌─────────┘
+                         ▼
+                    WORK ORDER
+                         │
+                         ▼
+                       VENDOR
+
+              PROPERTY
+                  │
+                  ▼
+             COMPLIANCE
+
+-->

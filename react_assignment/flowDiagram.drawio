@@ -1,0 +1,194 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="PMFMS Full Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+        <mxCell id="title" value="PMFMS — System Architecture & Module Interaction" style="text;html=1;fontSize=24;fontStyle=1;fontColor=#172B4D;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="600" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= ROLES ================= -->
+        <mxCell id="roles" value="USERS / ROLES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1;fontSize=16" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="220" height="480" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="admin" value="ADMIN&#xa;Full system control" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="55" y="140" width="170" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pm" value="PROPERTY_MANAGER&#xa;Property + tenancy + billing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="55" y="205" width="170" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fm" value="FACILITY_MANAGER&#xa;Assets + vendors + maintenance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="55" y="275" width="170" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tenant" value="TENANT&#xa;Lease + payment + maintenance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="55" y="345" width="170" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="owner" value="OWNER&#xa;Portfolio + financial view" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="55" y="415" width="170" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vendor" value="VENDOR&#xa;Assigned work orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="55" y="480" width="170" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= FRONTEND ================= -->
+        <mxCell id="frontend" value="ANGULAR 14 SPA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1;fontSize=17" vertex="1" parent="1">
+          <mxGeometry x="300" y="100" width="300" height="480" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ui" value="Feature Modules&#xa;&#xa;Properties&#xa;Units&#xa;Leases&#xa;Invoices&#xa;Work Orders&#xa;Assets&#xa;Vendors&#xa;Compliance&#xa;Users&#xa;Dashboard&#xa;Profile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32A852;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="330" y="140" width="240" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="guards" value="AuthGuard + RoleGuard&#xa;Route-level RBAC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32A852" vertex="1" parent="1">
+          <mxGeometry x="330" y="420" width="240" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="interceptor" value="AuthInterceptor&#xa;Bearer JWT + 401 → refresh → retry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#32A852" vertex="1" parent="1">
+          <mxGeometry x="330" y="495" width="240" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= SECURITY / API ================= -->
+        <mxCell id="security" value="SPRING SECURITY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="650" y="100" width="300" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="jwt" value="JwtAuthFilter&#xa;JWT HS256 validation&#xa;BCrypt authentication&#xa;Stateless sessions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F39C12" vertex="1" parent="1">
+          <mxGeometry x="675" y="135" width="250" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="api" value="REST API — Spring Boot 3.3 / Java 17&#xa;/api/v1/**" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5EDFF;strokeColor=#8E44AD;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="650" y="280" width="300" height="300" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="controllers" value="10 Controllers&#xa;&#xa;Auth&#xa;Users&#xa;Properties&#xa;Units&#xa;Leases&#xa;Invoices&#xa;Work Orders&#xa;Vendors&#xa;Assets&#xa;Compliance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD" vertex="1" parent="1">
+          <mxGeometry x="675" y="315" width="250" height="230" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= SERVICES ================= -->
+        <mxCell id="services" value="BUSINESS LOGIC / SERVICES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0F3;strokeColor=#D6336C;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="1000" y="100" width="330" height="480" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="authsvc" value="Authentication&#xa;JWT + Refresh Tokens" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="135" width="280" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="propertysvc" value="Property + Unit Management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="195" width="280" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leasesvc" value="Lease Management&#xa;Lifecycle + Renewal Automation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="255" width="280" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="invoicesvc" value="Invoice + Payment&#xa;Idempotent Payments + Overdue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="320" width="280" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="wosvc" value="Work Order / Maintenance&#xa;SLA + State Machine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="385" width="280" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="facilitysvc" value="Assets + Vendors + Compliance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="450" width="280" height="45" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mapper" value="ModelMapper&#xa;Entity ↔ DTO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C" vertex="1" parent="1">
+          <mxGeometry x="1025" y="510" width="280" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= DATABASE ================= -->
+        <mxCell id="db" value="DATABASE LAYER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#2471A3;fontStyle=1;fontSize=16" vertex="1" parent="1">
+          <mxGeometry x="1370" y="100" width="220" height="480" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dbtables" value="H2 (DEV) / MySQL&#xa;&#xa;13 Tables&#xa;&#xa;users&#xa;properties&#xa;units&#xa;leases&#xa;invoices&#xa;payments&#xa;assets&#xa;vendors&#xa;work_orders&#xa;compliance_records&#xa;refresh_tokens&#xa;password_reset_tokens&#xa;unit_amenities" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2471A3;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="1390" y="140" width="180" height="320" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flyway" value="Flyway V1–V5&#xa;Schema / DDL ownership" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2471A3" vertex="1" parent="1">
+          <mxGeometry x="1390" y="485" width="180" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= SCHEDULED JOBS ================= -->
+        <mxCell id="jobs" value="AUTOMATION / SCHEDULED JOBS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="650" y="630" width="680" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leasejob" value="01:00&#xa;Lease Renewal Due&#xa;≤ 90 days" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD" vertex="1" parent="1">
+          <mxGeometry x="680" y="680" width="180" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="invoicejob" value="00:30&#xa;Invoice Overdue&#xa;Past due + unpaid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD" vertex="1" parent="1">
+          <mxGeometry x="900" y="680" width="180" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="compliancejob" value="00:15&#xa;Compliance Status&#xa;Expiry monitoring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD" vertex="1" parent="1">
+          <mxGeometry x="1120" y="680" width="180" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= IMPORTANT APIs ================= -->
+        <mxCell id="apis" value="KEY BUSINESS APIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="30" y="630" width="560" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="apilist" value="AUTH&#xa;POST /auth/login | POST /auth/refresh&#xa;&#xa;PROPERTY&#xa;POST /properties | PATCH /properties/{id}/status&#xa;&#xa;LEASE&#xa;POST /leases | PATCH /leases/{id}/approve | renew | notice&#xa;&#xa;BILLING&#xa;POST /invoices | POST /invoices/{id}/payments&#xa;&#xa;MAINTENANCE&#xa;POST /work-orders | PATCH /work-orders/{id}/assign | transition" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A085;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="50" y="665" width="520" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= WORKFLOW ================= -->
+        <mxCell id="workflow" value="CORE BUSINESS FLOW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF5E7;strokeColor=#D68910;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="30" y="820" width="1560" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flowtext" value="PROPERTY → UNIT → LEASE → INVOICE → PAYMENT&#xa;                          ↘&#xa;                     WORK ORDER → VENDOR → RESOLUTION&#xa;&#xa;Property also links → ASSETS + COMPLIANCE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D68910;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="280" y="845" width="1060" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= CONNECTIONS ================= -->
+
+        <!-- Roles -> Frontend -->
+        <mxCell id="e1" edge="1" parent="1" source="admin" target="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;strokeColor=#4A90E2"/>
+        <mxCell id="e2" edge="1" parent="1" source="pm" target="frontend" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#4A90E2"/>
+        <mxCell id="e3" edge="1" parent="1" source="fm" target="frontend" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#4A90E2"/>
+        <mxCell id="e4" edge="1" parent="1" source="tenant" target="frontend" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#4A90E2"/>
+        <mxCell id="e5" edge="1" parent="1" source="owner" target="frontend" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#4A90E2"/>
+        <mxCell id="e6" edge="1" parent="1" source="vendor" target="frontend" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#4A90E2"/>
+
+        <!-- Frontend -> Security -->
+        <mxCell id="e7" value="HTTP + Bearer JWT" edge="1" parent="1" source="frontend" target="security" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+        <!-- Security -> API -->
+        <mxCell id="e8" value="Authenticated request" edge="1" parent="1" source="security" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12"/>
+
+        <!-- API -> Services -->
+        <mxCell id="e9" value="Controller → Service" edge="1" parent="1" source="api" target="services" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD"/>
+
+        <!-- Services -> DB -->
+        <mxCell id="e10" value="JPA / Hibernate / SQL" edge="1" parent="1" source="services" target="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C;fontStyle=1"/>
+
+        <!-- Jobs -> Services -->
+        <mxCell id="e11" value="Scheduled" edge="1" parent="1" source="jobs" target="services" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD"/>
+
+        <!-- Flyway -> DB -->
+        <mxCell id="e12" value="DDL" edge="1" parent="1" source="flyway" target="dbtables" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#2471A3"/>
+
+        <!-- Module dependencies -->
+        <mxCell id="e13" value="Property → Unit" edge="1" parent="1" source="propertysvc" target="leasesvc" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#999999"/>
+        <mxCell id="e14" value="Lease → Invoice" edge="1" parent="1" source="leasesvc" target="invoicesvc" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#999999"/>
+        <mxCell id="e15" value="Property / Unit / Asset / Vendor" edge="1" parent="1" source="propertysvc" target="wosvc" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#999999"/>
+        <mxCell id="e16" value="Asset / Vendor" edge="1" parent="1" source="facilitysvc" target="wosvc" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#999999"/>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

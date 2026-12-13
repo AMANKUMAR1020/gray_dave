@@ -1,0 +1,864 @@
+<mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ========================================================= -->
+    <!--                    USERS / ROLES                          -->
+    <!-- ========================================================= -->
+
+    <mxCell id="roles_container"
+            value="USERS / ROLES"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1;fontSize=18;verticalAlign=top;spacingTop=12"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="30" y="100" width="270" height="620" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ======================= ADMIN ======================= -->
+
+    <mxCell id="role_admin"
+            value="ADMIN"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6E9FF;strokeColor=#2471A3;fontStyle=1;fontSize=13"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="140" width="230" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="admin_access"
+            value="Full System Control&#xa;&#xa;• Users &amp; Roles&#xa;• Properties / Units&#xa;• Leases&#xa;• Invoices &amp; Payments&#xa;• Work Orders&#xa;• Assets&#xa;• Vendors&#xa;• Compliance"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A90E2;fontSize=10;align=left;spacingLeft=10;spacingTop=7"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="180" width="230" height="115" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="admin_api"
+            value="KEY APIs&#xa;GET /users&#xa;POST /users&#xa;PATCH /users/{id}&#xa;DELETE /users/{id}&#xa;&#xa;All module APIs"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#7FB3D5;fontSize=9;align=left;spacingLeft=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="300" width="230" height="105" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ================= PROPERTY MANAGER ================= -->
+
+    <mxCell id="role_pm"
+            value="PROPERTY MANAGER"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF7E8;strokeColor=#239B56;fontStyle=1;fontSize=13"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="420" width="230" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pm_access"
+            value="Property Operations&#xa;&#xa;• Properties&#xa;• Units&#xa;• Leases&#xa;• Invoices&#xa;• Payments&#xa;• Compliance"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#52BE80;fontSize=10;align=left;spacingLeft=10;spacingTop=7"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="460" width="230" height="90" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pm_api"
+            value="KEY APIs&#xa;POST /properties&#xa;POST /units&#xa;POST /leases&#xa;PATCH /leases/{id}/approve&#xa;POST /invoices&#xa;POST /invoices/{id}/payments"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FFFA;strokeColor=#82E0AA;fontSize=9;align=left;spacingLeft=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="555" width="230" height="105" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ================= FACILITY MANAGER ================= -->
+
+    <mxCell id="role_fm"
+            value="FACILITY MANAGER"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE1E8;strokeColor=#D6336C;fontStyle=1;fontSize=13"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="330" y="140" width="250" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="fm_access"
+            value="Facility Operations&#xa;&#xa;• Assets&#xa;• Vendors&#xa;• Work Orders&#xa;• Maintenance&#xa;• Properties / Units"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C;fontSize=10;align=left;spacingLeft=10;spacingTop=7"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="330" y="180" width="250" height="90" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="fm_api"
+            value="KEY APIs&#xa;POST /assets&#xa;POST /vendors&#xa;POST /work-orders&#xa;PATCH /work-orders/{id}/assign&#xa;PATCH /work-orders/{id}/transition"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8FA;strokeColor=#E598B0;fontSize=9;align=left;spacingLeft=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="330" y="275" width="250" height="105" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ================= TENANT ================= -->
+
+    <mxCell id="role_tenant"
+            value="TENANT"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#F39C12;fontStyle=1;fontSize=13"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="330" y="400" width="250" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="tenant_access"
+            value="Self-Service Operations&#xa;&#xa;• Profile&#xa;• Lease&#xa;• Invoices&#xa;• Payments&#xa;• Maintenance Requests"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F5B041;fontSize=10;align=left;spacingLeft=10;spacingTop=7"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="330" y="440" width="250" height="90" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="tenant_api"
+            value="KEY APIs&#xa;GET /leases&#xa;GET /invoices&#xa;POST /invoices/{id}/payments&#xa;POST /work-orders&#xa;GET /work-orders"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFCF5;strokeColor=#F8C471;fontSize=9;align=left;spacingLeft=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="330" y="535" width="250" height="105" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ================= OWNER ================= -->
+
+    <mxCell id="role_owner"
+            value="OWNER"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE4FF;strokeColor=#8E44AD;fontStyle=1;fontSize=13"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="610" y="140" width="250" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="owner_access"
+            value="Portfolio Visibility&#xa;&#xa;• Properties&#xa;• Units&#xa;• Occupancy&#xa;• Lease Information&#xa;• Invoice / Financial View"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD;fontSize=10;align=left;spacingLeft=10;spacingTop=7"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="610" y="180" width="250" height="90" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="owner_api"
+            value="KEY APIs&#xa;GET /properties&#xa;GET /units&#xa;GET /leases&#xa;GET /invoices"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF8FF;strokeColor=#BB8FCE;fontSize=9;align=left;spacingLeft=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="610" y="275" width="250" height="90" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ================= VENDOR ================= -->
+
+    <mxCell id="role_vendor"
+            value="VENDOR"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DFF6F3;strokeColor=#16A085;fontStyle=1;fontSize=13"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="610" y="400" width="250" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="vendor_access"
+            value="Assigned Maintenance&#xa;&#xa;• Assigned Work Orders&#xa;• Asset Information&#xa;• Acknowledge Work&#xa;• Start Work&#xa;• Resolve Work"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A085;fontSize=10;align=left;spacingLeft=10;spacingTop=7"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="610" y="440" width="250" height="90" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="vendor_api"
+            value="KEY APIs&#xa;GET /work-orders&#xa;PATCH /work-orders/{id}/acknowledge&#xa;PATCH /work-orders/{id}/transition"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FFFD;strokeColor=#76D7C4;fontSize=9;align=left;spacingLeft=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="610" y="535" width="250" height="90" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ========================================================= -->
+    <!--              ROLE → MODULE CONNECTIONS                    -->
+    <!-- ========================================================= -->
+
+    <mxCell id="role_module_boundary"
+            value="ROLE → BUSINESS MODULE ACCESS"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F6F7;strokeColor=#7F8C8D;fontStyle=1;fontSize=14"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="100" width="330" height="35" as="geometry"/>
+    </mxCell>
+
+
+    <mxCell id="module_property"
+            value="PROPERTY / UNIT"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="150" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_lease"
+            value="LEASE"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1080" y="150" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_billing"
+            value="BILLING"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="220" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_maintenance"
+            value="MAINTENANCE"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEAF0;strokeColor=#D6336C;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1080" y="220" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_asset"
+            value="ASSETS"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="290" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_vendor"
+            value="VENDORS"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1080" y="290" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_compliance"
+            value="COMPLIANCE"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2E9;strokeColor=#D68910;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="360" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="module_users"
+            value="USERS / AUTH"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBDEF0;strokeColor=#7D3C98;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1080" y="360" width="150" height="45" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ========================================================= -->
+    <!--                 ROLE CONNECTIONS                          -->
+    <!-- ========================================================= -->
+
+    <!-- Admin -->
+    <mxCell id="admin_property"
+            edge="1"
+            parent="1"
+            source="admin_access"
+            target="module_property"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2"/>
+
+    <mxCell id="admin_users"
+            edge="1"
+            parent="1"
+            source="admin_access"
+            target="module_users"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2"/>
+
+
+    <!-- Property Manager -->
+    <mxCell id="pm_property"
+            edge="1"
+            parent="1"
+            source="pm_access"
+            target="module_property"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#239B56"/>
+
+    <mxCell id="pm_lease"
+            edge="1"
+            parent="1"
+            source="pm_access"
+            target="module_lease"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#239B56"/>
+
+    <mxCell id="pm_billing"
+            edge="1"
+            parent="1"
+            source="pm_access"
+            target="module_billing"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#239B56"/>
+
+    <mxCell id="pm_compliance"
+            edge="1"
+            parent="1"
+            source="pm_access"
+            target="module_compliance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#239B56"/>
+
+
+    <!-- Facility Manager -->
+    <mxCell id="fm_maintenance"
+            edge="1"
+            parent="1"
+            source="fm_access"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C"/>
+
+    <mxCell id="fm_asset"
+            edge="1"
+            parent="1"
+            source="fm_access"
+            target="module_asset"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C"/>
+
+    <mxCell id="fm_vendor"
+            edge="1"
+            parent="1"
+            source="fm_access"
+            target="module_vendor"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C"/>
+
+
+    <!-- Tenant -->
+    <mxCell id="tenant_lease"
+            edge="1"
+            parent="1"
+            source="tenant_access"
+            target="module_lease"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12"/>
+
+    <mxCell id="tenant_billing"
+            edge="1"
+            parent="1"
+            source="tenant_access"
+            target="module_billing"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12"/>
+
+    <mxCell id="tenant_maintenance"
+            edge="1"
+            parent="1"
+            source="tenant_access"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12"/>
+
+
+    <!-- Owner -->
+    <mxCell id="owner_property"
+            edge="1"
+            parent="1"
+            source="owner_access"
+            target="module_property"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD"/>
+
+    <mxCell id="owner_lease"
+            edge="1"
+            parent="1"
+            source="owner_access"
+            target="module_lease"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD"/>
+
+    <mxCell id="owner_billing"
+            edge="1"
+            parent="1"
+            source="owner_access"
+            target="module_billing"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD"/>
+
+
+    <!-- Vendor -->
+    <mxCell id="vendor_maintenance"
+            edge="1"
+            parent="1"
+            source="vendor_access"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#16A085"/>
+
+    <mxCell id="vendor_asset"
+            edge="1"
+            parent="1"
+            source="vendor_access"
+            target="module_asset"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#16A085"/>
+
+
+    <!-- ========================================================= -->
+    <!--                 ROLE FLOW                                 -->
+    <!-- ========================================================= -->
+
+    <mxCell id="role_flow"
+            value="AUTHENTICATION / AUTHORIZATION FLOW"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5EEF8;strokeColor=#8E44AD;fontStyle=1;fontSize=14"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="440" width="330" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="login"
+            value="1. Login&#xa;email + password"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="490" width="150" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="jwt_token"
+            value="2. JWT Token&#xa;Access + Refresh"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1080" y="490" width="150" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="role_check"
+            value="3. Role Check&#xa;ADMIN / PM / FM / TENANT / OWNER / VENDOR"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="565" width="330" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="api_access"
+            value="4. API Access&#xa;Controller → Service → Repository → DB"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="640" width="330" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="flow1"
+            edge="1"
+            parent="1"
+            source="login"
+            target="jwt_token"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#8E44AD"/>
+
+    <mxCell id="flow2"
+            edge="1"
+            parent="1"
+            source="jwt_token"
+            target="role_check"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#8E44AD"/>
+
+    <mxCell id="flow3"
+            edge="1"
+            parent="1"
+            source="role_check"
+            target="api_access"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#8E44AD"/>
+
+    <!-- ========================================================= -->
+    <!--        ROLE / MODULE → BACKEND ARCHITECTURE               -->
+    <!-- ========================================================= -->
+
+    <!-- ================= ROLE FLOW → API ================= -->
+
+    <mxCell id="flow4"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_property"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2;fontStyle=1"/>
+
+    <mxCell id="flow5"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_lease"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+    <mxCell id="flow6"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_billing"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+    <mxCell id="flow7"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D6336C;fontStyle=1"/>
+
+    <mxCell id="flow8"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_asset"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD;fontStyle=1"/>
+
+    <mxCell id="flow9"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_vendor"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#16A085;fontStyle=1"/>
+
+    <mxCell id="flow10"
+            value="Authorized Request"
+            edge="1"
+            parent="1"
+            source="api_access"
+            target="module_compliance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D68910;fontStyle=1"/>
+
+
+    <!-- ========================================================= -->
+    <!--                 MODULE INTERCONNECTIONS                   -->
+    <!-- ========================================================= -->
+
+    <!-- Property → Unit -->
+    <mxCell id="property_to_unit"
+            value="owns"
+            edge="1"
+            parent="1"
+            source="module_property"
+            target="module_unit"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2;fontStyle=1"/>
+            
+    <!-- Property → Lease -->
+    <mxCell id="module_flow_2"
+            value="Property / Unit"
+            edge="1"
+            parent="1"
+            source="module_property"
+            target="module_lease"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2;fontStyle=1"/>
+
+    <!-- Lease → Billing -->
+    <mxCell id="module_flow_3"
+            value="Lease generates Invoice"
+            edge="1"
+            parent="1"
+            source="module_lease"
+            target="module_billing"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+    <!-- Property → Maintenance -->
+    <mxCell id="module_flow_4"
+            value="Property / Unit"
+            edge="1"
+            parent="1"
+            source="module_property"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#4A90E2"/>
+
+    <!-- Asset → Maintenance -->
+    <mxCell id="module_flow_5"
+            value="Asset"
+            edge="1"
+            parent="1"
+            source="module_asset"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#8E44AD"/>
+
+    <!-- Vendor → Maintenance -->
+    <mxCell id="module_flow_6"
+            value="Vendor Assignment"
+            edge="1"
+            parent="1"
+            source="module_vendor"
+            target="module_maintenance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#16A085;fontStyle=1"/>
+
+    <!-- Property → Compliance -->
+    <mxCell id="module_flow_7"
+            value="Property Compliance"
+            edge="1"
+            parent="1"
+            source="module_property"
+            target="module_compliance"
+            style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#D68910"/>
+
+
+    <!-- ========================================================= -->
+    <!--              IMPORTANT BUSINESS FLOW                      -->
+    <!-- ========================================================= -->
+
+    <mxCell id="business_flow_title"
+            value="CORE BUSINESS FLOW"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF5E7;strokeColor=#D68910;fontStyle=1;fontSize=15"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="30" y="760" width="850" height="40" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="property_flow"
+            value="PROPERTY"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="unit_flow"
+            value="UNIT"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FF;strokeColor=#4A90E2;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="220" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="lease_flow"
+            value="LEASE"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="390" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="invoice_flow"
+            value="INVOICE"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="560" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="payment_flow"
+            value="PAYMENT"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4E5;strokeColor=#F39C12;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="730" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="business_1"
+            value="1"
+            edge="1"
+            parent="1"
+            source="property_flow"
+            target="unit_flow"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#4A90E2;fontStyle=1"/>
+
+    <mxCell id="business_2"
+            value="2"
+            edge="1"
+            parent="1"
+            source="unit_flow"
+            target="lease_flow"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#32A852;fontStyle=1"/>
+
+    <mxCell id="business_3"
+            value="3"
+            edge="1"
+            parent="1"
+            source="lease_flow"
+            target="invoice_flow"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+    <mxCell id="business_4"
+            value="4"
+            edge="1"
+            parent="1"
+            source="invoice_flow"
+            target="payment_flow"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#F39C12;fontStyle=1"/>
+
+
+    <!-- ========================================================= -->
+    <!--              MAINTENANCE BUSINESS FLOW                    -->
+    <!-- ========================================================= -->
+
+    <mxCell id="maintenance_title"
+            value="MAINTENANCE FLOW"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEAF0;strokeColor=#D6336C;fontStyle=1;fontSize=15"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="760" width="690" height="40" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="maintenance_asset"
+            value="ASSET / UNIT"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="920" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="maintenance_wo"
+            value="WORK ORDER"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEAF0;strokeColor=#D6336C;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1080" y="825" width="140" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="maintenance_vendor"
+            value="VENDOR"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F8F5;strokeColor=#16A085;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1250" y="825" width="130" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="maintenance_resolve"
+            value="RESOLVED / CLOSED"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF8F0;strokeColor=#32A852;fontStyle=1"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="1410" y="825" width="160" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="maintenance_1"
+            edge="1"
+            parent="1"
+            source="maintenance_asset"
+            target="maintenance_wo"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#8E44AD"/>
+
+    <mxCell id="maintenance_2"
+            edge="1"
+            parent="1"
+            source="maintenance_wo"
+            target="maintenance_vendor"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#16A085"/>
+
+    <mxCell id="maintenance_3"
+            edge="1"
+            parent="1"
+            source="maintenance_vendor"
+            target="maintenance_resolve"
+            style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#32A852"/>
+
+
+    <!-- ========================================================= -->
+    <!--              WORK ORDER STATE MACHINE                     -->
+    <!-- ========================================================= -->
+
+    <mxCell id="wo_state_title"
+            value="WORK ORDER STATE MACHINE"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEDEC;strokeColor=#D6336C;fontStyle=1;fontSize=14"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="900" y="900" width="690" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="wo_states"
+            value="NEW → ASSIGNED → ACKNOWLEDGED → IN_PROGRESS → ON_HOLD ↔ IN_PROGRESS → RESOLVED → CLOSED"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6336C;fontStyle=1;fontSize=11"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="920" y="945" width="650" height="45" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ========================================================= -->
+    <!--              AUTOMATION / SCHEDULED JOBS                  -->
+    <!-- ========================================================= -->
+
+    <mxCell id="automation_title"
+            value="AUTOMATION"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4ECF7;strokeColor=#8E44AD;fontStyle=1;fontSize=14"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="30" y="900" width="850" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="lease_job"
+            value="01:00&#xa;Lease Renewal Check&#xa;≤ 90 days"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD;fontSize=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="50" y="945" width="250" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="invoice_job"
+            value="00:30&#xa;Invoice Overdue Check"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD;fontSize=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="320" y="945" width="250" height="50" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="compliance_job"
+            value="00:15&#xa;Compliance Expiry Check"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E44AD;fontSize=10"
+            vertex="1"
+            parent="1">
+        <mxGeometry x="590" y="945" width="250" height="50" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
+
+
+
+<!--
+┌─────────────┐
+│ 6 USER ROLES │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────────┐
+│   ANGULAR 14    │
+│                 │
+│ AuthGuard       │
+│ RoleGuard       │
+│ AuthInterceptor │
+└────────┬────────┘
+         │ JWT
+         ▼
+┌─────────────────────┐
+│ SPRING SECURITY     │
+│ JWT + BCrypt        │
+│ @PreAuthorize       │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ REST CONTROLLERS    │
+│                     │
+│ Auth                │
+│ User                │
+│ Property            │
+│ Unit                │
+│ Lease               │
+│ Invoice             │
+│ WorkOrder           │
+│ Vendor              │
+│ Asset               │
+│ Compliance          │
+└──────────┬──────────┘
+           │
+           ▼
+┌──────────────────────────────┐
+│       SERVICE LAYER          │
+│                              │
+│ Property ── Unit             │
+│    │                          │
+│    └── Lease ── Invoice      │
+│                              │
+│ Asset ── Vendor ── WorkOrder │
+│                              │
+│ Compliance                   │
+└──────────┬───────────────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ JPA / HIBERNATE     │
+│ Repository Layer    │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ H2 / MySQL          │
+│                     │
+│ 13 Tables           │
+└─────────────────────┘
+-->

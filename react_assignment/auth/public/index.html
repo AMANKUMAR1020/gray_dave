@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth Server Tester</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #131b2e;
+      --border: #29354d;
+      --text: #e8eefc;
+      --muted: #9baac4;
+      --accent: #8b9cff;
+      --green: #6ee7b7;
+      --red: #fda4af;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.6 system-ui, sans-serif;
+    }
+
+    header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      background: #10172a;
+    }
+
+    header h1 { margin: 0; font-size: 23px; }
+    header p { color: var(--muted); margin-bottom: 0; }
+
+    main {
+      max-width: 1200px;
+      padding: 20px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      min-width: 0;
+    }
+
+    h2 { margin: 0 0 14px; font-size: 17px; }
+    h3 { font-size: 14px; margin: 20px 0 8px; }
+
+    label {
+      display: block;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      color: var(--text);
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    textarea { min-height: 75px; resize: vertical; }
+
+    button, .link {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: #253252;
+      color: white;
+      padding: 9px 12px;
+      margin: 6px 5px 0 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+    }
+
+    button:hover, .link:hover { background: #35476e; }
+    button.primary { background: #5968d9; }
+    button.danger { background: #602c3a; }
+
+    .muted { color: var(--muted); }
+    .status { font-weight: 600; }
+    .success { color: var(--green); }
+    .error { color: var(--red); }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      min-height: 70px;
+      max-height: 300px;
+      overflow: auto;
+    }
+
+    #logs {
+      height: 440px;
+      overflow: auto;
+      font: 12px/1.7 ui-monospace, monospace;
+      overflow-wrap: anywhere;
+      background: #090e1a;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .log-line { border-bottom: 1px solid #202b40; padding: 3px 0; }
+    .log-error { color: var(--red); }
+    .log-ok { color: var(--green); }
+
+    .full { grid-column: 1 / -1; }
+    .row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; padding: 12px; }
+      .full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Auth Server Tester</h1>
+  <p>Test authentication endpoints and inspect live server logs.</p>
+  <div id="connection" class="status muted">Connecting to log stream…</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Email and password</h2>
+
+    <h3>Create account</h3>
+    <form id="signup">
+      <label>Email</label>
+      <input name="email" type="email" value="a@b.com" required />
+      <label>Password</label>
+      <input name="password" type="password" value="supersecret" required />
+      <label>Name</label>
+      <input name="name" value="Ana" required />
+      <button class="primary">Sign up</button>
+    </form>
+
+    <h3>Log in</h3>
+    <form id="login">
+      <label>Email</label>
+      <input name="email" type="email" value="a@b.com" required />
+      <label>Password</label>
+      <input name="password" type="password" value="supersecret" required />
+      <button class="primary">Log in</button>
+    </form>
+
+    <label>JWT token</label>
+    <textarea id="token" placeholder="Login token will appear here. You can also paste a token."></textarea>
+    <div class="row">
+      <button id="checkToken" type="button">Verify token /auth/me</button>
+      <button id="copyToken" type="button">Copy token</button>
+    </div>
+
+    <h2 style="margin-top:24px">2. Email OTP</h2>
+    <label>Email</label>
+    <input id="otpEmail" type="email" value="a@b.com" />
+    <button id="sendOtp" class="primary" type="button">Send OTP</button>
+
+    <label>OTP code</label>
+    <input id="otpCode" inputmode="numeric" placeholder="Enter OTP from server terminal" />
+    <button id="verifyOtp" class="primary" type="button">Verify OTP</button>
+  </section>
+
+  <section class="panel">
+    <h2>3. OAuth login</h2>
+    <p class="muted">These buttons redirect to the provider. Configure credentials and callback URLs first.</p>
+    <a class="link" href="/auth/google">Continue with Google</a>
+    <a class="link" href="/auth/github">Continue with GitHub</a>
+
+    <h2 style="margin-top:28px">4. Latest API response</h2>
+    <div id="resultStatus" class="status muted">No request yet</div>
+    <pre id="result">Submit a form or click an action to see its response here.</pre>
+    <button id="clearResult" type="button">Clear response</button>
+
+    <h3>Quick checks</h3>
+    <button id="health" type="button">Check server</button>
+    <button id="refreshLogs" type="button">Refresh logs</button>
+  </section>
+
+  <section class="panel full">
+    <h2>5. Live server logs</h2>
+    <p class="muted">
+      Shows request paths, HTTP statuses, server console messages, and errors.
+      Passwords, OTPs, and tokens are intentionally excluded.
+    </p>
+    <div class="row">
+      <button id="pauseLogs" type="button">Pause display</button>
+      <button id="clearLogs" type="button">Clear display</button>
+    </div>
+    <div id="logs" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let paused = false;
+  let lastEventId = 0;
+
+  function printResult(status, data, ok) {
+    $('resultStatus').textContent = status;
+    $('resultStatus').className = 'status ' + (ok ? 'success' : 'error');
+    $('result').textContent = typeof data === 'string'
+      ? data
+      : JSON.stringify(data, null, 2);
+
+    const token = data && typeof data === 'object' && data.token;
+    if (token) $('token').value = token;
+  }
+
+  function addLog(entry) {
+    lastEventId = Math.max(lastEventId, Number(entry.id) || 0);
+    if (paused) return;
+
+    const line = document.createElement('div');
+    line.className = 'log-line ' +
+      (entry.level === 'error' || entry.status >= 400
+        ? 'log-error'
+        : entry.status >= 200 && entry.status < 400
+          ? 'log-ok' : '');
+
+    line.textContent =
+      '[' + (entry.time || new Date().toLocaleTimeString()) + '] ' +
+      (entry.message || JSON.stringify(entry));
+
+    $('logs').appendChild(line);
+    $('logs').scrollTop = $('logs').scrollHeight;
+  }
+
+  async function api(path, options = {}) {
+    printResult('Request in progress…', 'Calling ' + path, true);
+    addLog({ message: 'Browser request: ' + options.method + ' ' + path });
+
+    try {
+      const response = await fetch(path, options);
+      const text = await response.text();
+      let data;
+
+      try { data = JSON.parse(text); }
+      catch { data = text || '(empty response)'; }
+
+      printResult(
+        response.status + ' ' + response.statusText,
+        data,
+        response.ok
+      );
+
+      addLog({
+        message: 'Response: ' + response.status + ' ' + path,
+        status: response.status
+      });
+
+      return data;
+    } catch (error) {
+      printResult('Network error', error.message, false);
+      addLog({ level: 'error', message: 'Network error: ' + error.message });
+      return null;
+    }
+  }
+
+  function jsonPost(path, body) {
+    return api(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  }
+
+  $('signup').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    await jsonPost('/auth/signup', Object.fromEntries(form));
+  });
+
+  $('login').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    await jsonPost('/auth/login', Object.fromEntries(form));
+  });
+
+  $('sendOtp').addEventListener('click', () =>
+    jsonPost('/auth/otp/send', { email: $('otpEmail').value })
+  );
+
+  $('verifyOtp').addEventListener('click', () =>
+    jsonPost('/auth/otp/verify', {
+      email: $('otpEmail').value,
+      otp: $('otpCode').value
+    })
+  );
+
+  $('checkToken').addEventListener('click', () => {
+    const token = $('token').value.trim();
+    if (!token) {
+      printResult('Missing token', 'Log in first or paste a JWT.', false);
+      return;
+    }
+
+    api('/auth/me', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+  });
+
+  $('copyToken').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('token').value);
+      printResult('Copied', 'JWT copied to clipboard.', true);
+    } catch {
+      printResult('Copy failed', 'Select the token and copy it manually.', false);
+    }
+  });
+
+  $('health').addEventListener('click', () => api('/health'));
+  $('clearResult').addEventListener('click', () => {
+    $('result').textContent = '';
+    $('resultStatus').textContent = 'Cleared';
+    $('resultStatus').className = 'status muted';
+  });
+
+  $('pauseLogs').addEventListener('click', () => {
+    paused = !paused;
+    $('pauseLogs').textContent = paused ? 'Resume display' : 'Pause display';
+  });
+
+  $('clearLogs').addEventListener('click', () => {
+    $('logs').replaceChildren();
+  });
+
+  async function refreshLogs() {
+    try {
+      const response = await fetch('/__logs/history');
+      if (!response.ok) throw new Error('Log history unavailable');
+      const entries = await response.json();
+      $('logs').replaceChildren();
+      for (const entry of entries) addLog(entry);
+    } catch (error) {
+      addLog({ level: 'error', message: error.message });
+    }
+  }
+
+  $('refreshLogs').addEventListener('click', refreshLogs);
+
+  async function connectLogs() {
+    await refreshLogs();
+
+    const events = new EventSource('/__logs');
+    events.onopen = () => {
+      $('connection').textContent = 'Live log stream connected';
+      $('connection').className = 'status success';
+    };
+
+    events.onmessage = (event) => {
+      try { addLog(JSON.parse(event.data)); }
+      catch { addLog({ message: event.data }); }
+    };
+
+    events.onerror = () => {
+      $('connection').textContent = 'Reconnecting to log stream…';
+      $('connection').className = 'status muted';
+    };
+  }
+
+  connectLogs();
+</script>
+</body>
+</html>
